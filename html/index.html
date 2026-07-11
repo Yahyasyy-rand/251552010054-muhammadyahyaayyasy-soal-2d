@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KANTIN_PLACEHOLDER — Beranda</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/auth-config.js"></script>
+  <script>if (sessionStorage.getItem('logged_in') !== '1') window.location.href = '/login.html';</script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html" class="active">🏠 Beranda</a>
+      <a href="menu.html">🍽️ Menu</a>
+      <a href="kategori.html">🗂️ Kategori</a>
+      <a href="#" class="btn-logout" onclick="logout(); return false;">🔒 Logout</a>
+    </nav>
+    <div class="hero">
+      <span class="hero-emoji">🍜</span>
+      <h1>KANTIN_PLACEHOLDER</h1>
+      <p>Sistem menu digital kantin LOKASI_PLACEHOLDER KAMPUS_PLACEHOLDER — Networking and Cloud Computing 2026.</p>
+      <a href="menu.html" class="btn">Lihat Menu</a>
+      <a href="kategori.html" class="btn btn-outline">Kategori</a>
+    </div>
+    <div class="card">
+      <h2>📌 Tentang Kantin</h2>
+      <p>KANTIN_PLACEHOLDER berlokasi di LOKASI_PLACEHOLDER KAMPUS_PLACEHOLDER, menyajikan berbagai pilihan makanan dan minuman untuk civitas akademika.</p>
+    </div>
+    <div class="card">
+      <h2>📚 Mata Kuliah</h2>
+      <p><strong>Networking and Cloud Computing</strong> — UAS Praktik 2026</p>
+      <p>Topik: Docker Compose, Dockerfile, ARG, Bind Mount, Volumes, Secrets, dan Login/Logout.</p>
+    </div>
+    <footer>
+      <p>Dibangun dengan Docker &amp; Nginx · Networking and Cloud Computing · UAS 2026</p>
+    </footer>
+  </div>
+  <script>
+    function logout() {
+      sessionStorage.removeItem('logged_in');
+      window.location.href = '/login.html';
+    }
+  </script>
+</body>
+</html>

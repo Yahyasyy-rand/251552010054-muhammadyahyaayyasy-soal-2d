@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KANTIN_PLACEHOLDER — Kategori</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/auth-config.js"></script>
+  <script>if (sessionStorage.getItem('logged_in') !== '1') window.location.href = '/login.html';</script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">🏠 Beranda</a>
+      <a href="menu.html">🍽️ Menu</a>
+      <a href="kategori.html" class="active">🗂️ Kategori</a>
+      <a href="#" class="btn-logout" onclick="logout(); return false;">🔒 Logout</a>
+    </nav>
+    <div class="page-header">
+      <h1>🗂️ Kategori Menu</h1>
+      <p>Kategori makanan dan minuman yang tersedia di KANTIN_PLACEHOLDER.</p>
+    </div>
+    <div class="card">
+      <h2>🍛 Makanan Berat</h2>
+      <p>Nasi, mie, dan hidangan utama yang mengenyangkan untuk makan siang dan malam.</p>
+      <div style="margin-top:12px;">
+        <span class="skill-badge">Nasi Goreng</span>
+        <span class="skill-badge">Mie Ayam</span>
+        <span class="skill-badge">Gado-gado</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>☕ Minuman</h2>
+      <p>Berbagai pilihan minuman segar dan hangat untuk menemani aktivitas belajar.</p>
+      <div style="margin-top:12px;">
+        <span class="skill-badge">Teh</span>
+        <span class="skill-badge">Kopi</span>
+        <span class="skill-badge">Jus Buah</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🍪 Snack</h2>
+      <p>Camilan ringan untuk menemani waktu istirahat dan belajar.</p>
+      <div style="margin-top:12px;">
+        <span class="skill-badge">Gorengan</span>
+        <span class="skill-badge">Biskuit</span>
+        <span class="skill-badge">Kue</span>
+      </div>
+    </div>
+    <footer>
+      <p>Dibangun dengan Docker &amp; Nginx · Networking and Cloud Computing · UAS 2026</p>
+    </footer>
+  </div>
+  <script>
+    function logout() {
+      sessionStorage.removeItem('logged_in');
+      window.location.href = '/login.html';
+    }
+  </script>
+</body>
+</html>

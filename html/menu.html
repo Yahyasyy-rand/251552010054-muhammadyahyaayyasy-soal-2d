@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KANTIN_PLACEHOLDER — Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/auth-config.js"></script>
+  <script>if (sessionStorage.getItem('logged_in') !== '1') window.location.href = '/login.html';</script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">🏠 Beranda</a>
+      <a href="menu.html" class="active">🍽️ Menu</a>
+      <a href="kategori.html">🗂️ Kategori</a>
+      <a href="#" class="btn-logout" onclick="logout(); return false;">🔒 Logout</a>
+    </nav>
+    <div class="page-header">
+      <h1>🍽️ Daftar Menu</h1>
+      <p>Data menu dimuat secara dinamis dari file JSON menggunakan <code>fetch()</code>.</p>
+    </div>
+    <div id="list-menu">
+      <p>⏳ Memuat data menu...</p>
+    </div>
+    <footer>
+      <p>Dibangun dengan Docker &amp; Nginx · Networking and Cloud Computing · UAS 2026</p>
+    </footer>
+  </div>
+  <script>
+    function logout() {
+      sessionStorage.removeItem('logged_in');
+      window.location.href = '/login.html';
+    }
+
+    fetch('/data/makanan.json')
+      .then(r => r.json())
+      .then(data => {
+        const container = document.getElementById('list-menu');
+        const header = document.createElement('h2');
+        header.style.cssText = 'color:#a29bfe; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;';
+        header.textContent = data.kantin + ' — ' + data.menu.length + ' Menu Tersedia';
+        container.innerHTML = '';
+        container.appendChild(header);
+        const grid = document.createElement('div');
+        grid.className = 'grid-2';
+        grid.innerHTML = data.menu.map(m => `
+          <div class="card">
+            <h2>🍴 ${m.nama}</h2>
+            <p>Kategori: <strong>${m.kategori}</strong></p>
+            <p>Harga: Rp ${m.harga.toLocaleString('id-ID')}</p>
+            <p>${m.deskripsi}</p>
+          </div>
+        `).join('');
+        container.appendChild(grid);
+      })
+      .catch(err => {
+        document.getElementById('list-menu').innerHTML =
+          '<div class="card"><p>❌ Gagal memuat data: ' + err.message + '</p></div>';
+      });
+  </script>
+</body>
+</html>

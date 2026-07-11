@@ -1,0 +1,10 @@
+{
+  "kantin": "Kantin STMIK Tazkia",
+  "lokasi": "Gedung A Lantai 1",
+  "menu": [
+    { "nama": "Nasi Goreng Spesial", "kategori": "Makanan Berat", "harga": 15000, "deskripsi": "Nasi goreng dengan telur, ayam, dan sayuran segar" },
+    { "nama": "Mie Ayam Bakso", "kategori": "Makanan Berat", "harga": 12000, "deskripsi": "Mie ayam dengan bakso dan pangsit goreng" },
+    { "nama": "Es Teh Manis", "kategori": "Minuman", "harga": 4000, "deskripsi": "Teh manis dingin yang menyegarkan" },
+    { "nama": "Gorengan Mix", "kategori": "Snack", "harga": 5000, "deskripsi": "Aneka gorengan: tempe, tahu, bakwan" }
+  ]
+}
